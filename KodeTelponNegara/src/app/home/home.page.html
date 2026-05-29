@@ -1,0 +1,49 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="primary">
+    <ion-title>Kode Telepon Dunia</ion-title>
+  </ion-toolbar>
+  
+  <ion-toolbar color="primary">
+    <ion-searchbar 
+      placeholder="Cari negara, kode, atau inisial..." 
+      (ionInput)="handleInput($event)"
+      class="custom-searchbar">
+    </ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding-top">
+  <div class="card-list">
+    <ion-card *ngFor="let c of filteredCountries" class="country-card">
+      <ion-card-content>
+        <div class="card-wrapper">
+          
+          <div class="left-section">
+            <div class="iso-badge">{{ c.iso }}</div>
+            
+            <div class="flag-container">
+              <img [src]="'https://flagcdn.com/w160/' + c.iso.toLowerCase() + '.png'" 
+                   (error)="handleImageError($event)"
+                   class="flag-img" />
+            </div>
+          </div>
+
+          <div class="middle-section">
+            <h2 class="country-name">{{ c.name }}</h2>
+            <p class="sub-text">Negara Terdaftar</p>
+          </div>
+
+          <div class="right-section">
+            <span class="phone-code">{{ c.code }}</span>
+          </div>
+
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <div *ngIf="filteredCountries.length === 0" class="empty-state">
+    <ion-icon name="alert-circle-outline"></ion-icon>
+    <p>Data tidak ditemukan</p>
+  </div>
+</ion-content>
